@@ -24,7 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Check the browser interaction
         run: |
-          PORT=8080 npm run dev > /tmp/app.log 2>&1 &
+          npm run dev -- --port 8080 --strictPort > /tmp/app.log 2>&1 &
           trap 'cat /tmp/app.log' ERR
           curl --fail --silent --output /dev/null --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/
           node scripts/check-portfolio-regression.mjs http://127.0.0.1:8080/
